@@ -5,4 +5,5 @@ import reactor.core.publisher.Mono;
 
 public interface BootcampReportServicePort {
     Mono<BootcampReport> registerBootcampReport(BootcampReport bootcampReport);
+    Mono<BootcampReport> findBootcampWithMostPeople();
 }

@@ -32,6 +32,11 @@ public class BootcampReportUseCase implements BootcampReportServicePort {
                 .flatMap(bootcampReportPersistencePort::save);
     }
 
+    @Override
+    public Mono<BootcampReport> findBootcampWithMostPeople() {
+        return bootcampReportPersistencePort.findBootcampWithMostPeople();
+    }
+
     private BootcampReport enrichReport(BootcampReport bootcampReport, List<BootcampReport.Capability> capabilities) {
         int cantidadCapacidades = capabilities.size();
         int cantidadTecnologias = countTechnologies(capabilities);

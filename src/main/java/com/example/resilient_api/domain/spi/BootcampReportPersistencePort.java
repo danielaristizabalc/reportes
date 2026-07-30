@@ -7,4 +7,5 @@ import reactor.core.publisher.Mono;
 public interface BootcampReportPersistencePort {
     Mono<BootcampReport> save(BootcampReport bootcampReport);
     Mono<BootcampReport> updateEnrollment(BootcampEnrollment bootcampEnrollment);
+    Mono<BootcampReport> findBootcampWithMostPeople();
 }

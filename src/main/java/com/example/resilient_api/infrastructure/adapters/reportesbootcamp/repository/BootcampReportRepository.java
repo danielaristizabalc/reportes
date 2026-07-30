@@ -8,4 +8,5 @@ import reactor.core.publisher.Mono;
 @Repository
 public interface BootcampReportRepository extends ReactiveMongoRepository<BootcampReportDocument, String> {
 	Mono<BootcampReportDocument> findByBootcampId(Long bootcampId);
+	Mono<BootcampReportDocument> findFirstByOrderByCantidadPersonasInscritasDesc();
 }

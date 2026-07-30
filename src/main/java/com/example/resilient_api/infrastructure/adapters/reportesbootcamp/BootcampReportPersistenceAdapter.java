@@ -48,4 +48,11 @@ public class BootcampReportPersistenceAdapter implements BootcampReportPersisten
                 })
                 .map(bootcampReportMapper::toModel);
     }
+
+    @Override
+    public Mono<BootcampReport> findBootcampWithMostPeople() {
+        return bootcampReportRepository.findFirstByOrderByCantidadPersonasInscritasDesc()
+                .switchIfEmpty(Mono.error(new BusinessException(TechnicalMessage.BOOTCAMP_REPORT_NOT_FOUND)))
+                .map(bootcampReportMapper::toModel);
+    }
 }

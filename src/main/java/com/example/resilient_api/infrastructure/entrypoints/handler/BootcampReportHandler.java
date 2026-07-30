@@ -3,6 +3,7 @@ package com.example.resilient_api.infrastructure.entrypoints.handler;
 import com.example.resilient_api.domain.api.BootcampReportServicePort;
 import com.example.resilient_api.domain.exceptions.BusinessException;
 import com.example.resilient_api.domain.exceptions.TechnicalException;
+import com.example.resilient_api.domain.enums.TechnicalMessage;
 import com.example.resilient_api.domain.model.BootcampReport;
 import com.example.resilient_api.infrastructure.entrypoints.dto.BootcampReportDTO;
 import com.example.resilient_api.infrastructure.entrypoints.mapper.BootcampReportEntryMapper;
@@ -40,8 +41,32 @@ public class BootcampReportHandler {
                 });
     }
 
+    public Mono<ServerResponse> getBootcampWithMostPeople(ServerRequest request) {
+        log.info("Finding bootcamp with the highest enrollment from path: {}", request.path());
+        return bootcampReportServicePort.findBootcampWithMostPeople()
+                .flatMap(this::buildOkResponse)
+                .onErrorResume(BusinessException.class, this::buildBusinessErrorResponse)
+                .onErrorResume(TechnicalException.class, ex -> buildInternalErrorResponse(ex))
+                .onErrorResume(ex -> {
+                    log.error("Error finding bootcamp with most people", ex);
+                    return buildInternalErrorResponse(ex);
+                });
+    }
+
     private Mono<ServerResponse> buildCreatedResponse(BootcampReport bootcampReport) {
         return ServerResponse.status(HttpStatus.CREATED).bodyValue(bootcampReport);
+    }
+
+    private Mono<ServerResponse> buildOkResponse(BootcampReport bootcampReport) {
+        return ServerResponse.ok().bodyValue(bootcampReport);
+    }
+
+    private Mono<ServerResponse> buildBusinessErrorResponse(BusinessException ex) {
+        if (TechnicalMessage.BOOTCAMP_REPORT_NOT_FOUND.equals(ex.getTechnicalMessage())) {
+            return ServerResponse.status(HttpStatus.NOT_FOUND).bodyValue(ex.getMessage());
+        }
+
+        return buildBadRequestResponse(ex);
     }
 
     private Mono<ServerResponse> buildBadRequestResponse(Throwable ex) {
