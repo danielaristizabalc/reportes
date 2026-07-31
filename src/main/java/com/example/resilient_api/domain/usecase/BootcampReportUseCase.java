@@ -24,7 +24,7 @@ public class BootcampReportUseCase implements BootcampReportServicePort {
     }
 
     @Override
-    public reactor.core.publisher.Mono<BootcampReport> registerBootcampReport(BootcampReport bootcampReport) {
+    public Mono<BootcampReport> registerBootcampReport(BootcampReport bootcampReport) {
         List<Long> capabilityIds = extractCapabilityIds(bootcampReport);
 
         return validateCapabilitiesExist(capabilityIds)
