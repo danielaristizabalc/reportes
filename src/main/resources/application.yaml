@@ -27,8 +27,6 @@ management:
       enabled: true
     diskspace:
       enabled: false
-    r2dbc:
-      enabled: true
     ping:
       enabled: false
     refresh:
